@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEVORA | موقع التسوق الشامل</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230a192f' stroke='%23d4af37' stroke-width='4'/><text x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' fill='%23d4af37' text-anchor='middle'>T</text></svg>">
+    <!-- ربط الصفحة بملف التصميم الخارجي -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚡ TEVORA</div>
+        <nav>
+            <a href="index.html" data-filter="all">الرئيسية</a>
+            <a href="#" data-filter="electronics">إلكترونيات</a>
+            <a href="#" data-filter="clothes">ملابس</a>
+            <a href="#" data-filter="accessories">إكسسوارات</a>
+            <a href="#" data-filter="appliances">أجهزة منزلية</a>
+            <a href="#" data-filter="baby">مستلزمات بيبي</a>
+            <a href="#" data-filter="cleaning">أدوات تنظيف</a>
+            <a href="#" data-filter="men">مستلزمات رجالي</a>
+            <a href="#" data-filter="women">مستلزمات نسائية</a>
+            <a href="#" data-filter="trend">ترندات</a>
+            <a href="login.html">تسجيل الدخول</a>
+            <a href="cart.html">سلة المشتريات (0)</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>مرحباً بك في عالم TEVORA للتسوق الشامل</h1>
+        <p>أحدث الإلكترونيات، أرقى الملابس، الإكسسوارات، والأجهزة المنزلية بأفضل الأسعار</p>
+    </section>
+    <div class="container">
+        <h2>أحدث المنتجات</h2>
+        <input type="text" id="searchInput" placeholder="🔍 ابحث عن موبايل، شاشة، أو جهاز منزلي..." style="width: 100%; max-width: 420px; padding: 12px 16px; margin: 15px 0 25px; border: 2px solid #d4af37; border-radius: 8px; font-size: 15px; outline: none; display: block;">
+        <div class="products">
+            <!-- 1. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="images/phone.jpg" alt="هاتف ذكي">
+                <h3>هاتف ذكي برو ماكس 256 جيجا</h3>
+                <p>شاشة OLED عالية الدقة وكاميرا احترافية</p>
+                <div class="price">45,000 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 2. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="images/tv.jpeg" alt="شاشة سمارت">
+                <h3>شاشة سمارت 55 بوصة 4K</h3>
+                <p>دقة فائقة مع نظام تشغيل ذكي وصوت محيطي</p>
+                <div class="price">18,500 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 3. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="سماعة رأس">
+                <h3>سماعة رأس لاسلكية عازلة للضوضاء</h3>
+                <p>بطارية تدوم 30 ساعة وصوت نقي فائق الجودة</p>
+                <div class="price">2,400 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 4. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="images/fridge.webp" alt="ثلاجة نوفروست">
+                <h3>ثلاجة نوفروست ديجيتال 18 قدم</h3>
+                <p>موفرة للطاقة مع خاصية التبريد السريع</p>
+                <div class="price">26,000 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 5. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://sokany-eg.com/wp-content/uploads/2024/08/4661.jpg" alt="ماكينة تحضير القهوة الإسبريسو">
+                <h3>ماكينة تحضير القهوة الإسبريسو</h3>
+                <p>تحضير احترافي للقهوة والكابتشينو في دقائق</p>
+                <div class="price">4,800 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 6. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="جاكيت شتوي">
+                <h3>جاكيت كاجوال أنيق مقاوم للرياح</h3>
+                <p>خامة عالية الجودة وتصميم عصري مريح</p>
+                <div class="price">1,350 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 7. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="حذاء رياضي">
+                <h3>حذاء رياضي خفيف للجري والمشي</h3>
+                <p>نعل طبي مرن ومريح للاستخدام اليومي الطويل</p>
+                <div class="price">1,650 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 8. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80" alt="تيشيرت قطن">
+                <h3>تيشيرت قطن مصري 100% كلاسيك</h3>
+                <p>ناعم ومريح متوفر بجميع المقاسات والألوان</p>
+                <div class="price">450 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 9. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="ساعة يد">
+                <h3>ساعة يد كلاسيكية فاخرة</h3>
+                <p>مقاومة للماء مع زجاج مقاوم للخدش</p>
+                <div class="price">3,200 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 10. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80" alt="حقيبة يد">
+                <h3>حقيبة يد جلد فاخرة عصرية</h3>
+                <p>تصميم أنيق ومساحة داخلية واسعة منظمة</p>
+                <div class="price">1,900 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 11. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80" alt="نظارة شمس">
+                <h3>نظارة شمسية مستقطبة UV400</h3>
+                <p>حماية كاملة من أشعة الشمس بإطار خفيف</p>
+                <div class="price">850 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 12. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80" alt="عطر فاخر">
+                <h3>عطر أو دو بارفان فاخر 100 مل</h3>
+                <p>ثبات يدوم طوال اليوم برائحة شرقية جذابة</p>
+                <div class="price">2,100 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+            <!-- 13. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80" alt="لابتوب">
+                <h3>لابتوب برو 15 بوصة Core i7</h3>
+                <p>أداء فائق للعمل والدراسة مع شاشة Full HD</p>
+                <div class="price">32,500 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 14. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <span class="badge">الأكثر مبيعاً</span>
+                <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80" alt="ساعة ذكية">
+                <h3>ساعة ذكية رياضية ضد الماء</h3>
+                <p>قياس نبضات القلب والخطوات مع إشعارات الهاتف</p>
+                <div class="price">2,850 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 15. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://www.zanussi.com.eg/media/catalog/product/cache/240f97347c121d5bf132ca1e5684e702/4/5/455_zwf8240bs5.png" alt="غسالة ملابس أوتوماتيك 8 كيلو">
+                <h3>غسالة ملابس أوتوماتيك 8 كيلو</h3>
+                <p>برامج غسيل متعددة وموفرة للكهرباء والمياه</p>
+                <div class="price">16,200 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 16. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://images.unsplash.com/photo-1558317374-067fb5f30001?w=500&q=80" alt="مكنسة كهربائية">
+                <h3>مكنسة كهربائية ذكية بدون كيس</h3>
+                <p>قوة شفط عالية وفلتر لتنقية الهواء</p>
+                <div class="price">3,900 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 17. ملابس -->
+            <div class="card" data-category="clothes">
+                <span class="badge">الأكثر مبيعاً</span>
+                <img src="https://i.ebayimg.com/images/g/xWoAAeSwFdNqbV-z/s-l960.webp" alt="فستان سهرة كلاسيك أنيق">
+                <h3>فستان سهرة كلاسيك أنيق</h3>
+                <p>قماش ناعم فاخر وتفصيل عصري راقي</p>
+                <div class="price">1,850 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 18. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80" alt="جاكيت جلد">
+                <h3>جاكيت جلد أسود كلاسيك</h3>
+                <p>تصميم شتوي دافئ ومقاوم للتقشر</p>
+                <div class="price">1,200 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 19. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="شنطة ظهر">
+                <h3>شنطة ظهر جلد مقاومة للماء</h3>
+                <p>مناسبة للجامعة واللابتوب مع جيوب متعددة</p>
+                <div class="price">950 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 20. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&q=80" alt="كاب رياضي">
+                <h3>كاب كاجوال قطن 100%</h3>
+                <p>مريح للخروجات اليومية مع حزام قابل للتعديل</p>
+                <div class="price">220 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+            <!-- 21. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&q=80" alt="تابلت">
+                <h3>تابلت برو 11 بوصة مع قلم ذكي</h3>
+                <p>مثالي للدراسة والرسم وتصفح الإنترنت بسرعة عالية</p>
+                <div class="price">15,400 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 22. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80" alt="كاميرا احترافية">
+                <h3>كاميرا تصوير احترافية 4K</h3>
+                <p>عدسة عالية الدقة لتصوير الفيديوهات والصور الاحترافية</p>
+                <div class="price">24,000 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 23. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://media.btech.com/catalogs/3/7/e/f/37efb665cbfab0b2cf19617cff9fc0d5c2f6f5ad_bk_d.jpg" alt="ميكروويف ديجيتال 25 لتر بالشواية">
+                <h3>ميكروويف ديجيتال 25 لتر بالشواية</h3>
+                <p>تسخين سريع وبرامج طهي ذكية متعددة</p>
+                <div class="price">5,200 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 24. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://m.media-amazon.com/images/I/41Pn2+1i95L.jpg" alt="خلاط كهربائي قوي 1000 وات">
+                <h3>خلاط كهربائي قوي 1000 وات</h3>
+                <p>شفرات ستانلس ستيل لجرش الثلج وتحضير العصائر</p>
+                <div class="price">2,150 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 25. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&q=80" alt="هودي شتوي">
+                <h3>هودي قطن مبطن شتوي عصري</h3>
+                <p>مريح ودافئ بتصميم كاجوال يناسب الجميع</p>
+                <div class="price">780 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 26. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://img.kwcdn.com/thumbnail/s/fce227022daba33a2fe24cf933cbe417_5ec302d072a3.jpg?imageView2/2/w/800/q/70/format/webp" alt="بليزر رسمي أنيق للأعمال والمناسبات">
+                <h3>بليزر رسمي أنيق للأعمال والمناسبات</h3>
+                <p>قصة عصرية وخامة فاخرة مريحة طوال اليوم</p>
+                <div class="price">1,950 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 27. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&q=80" alt="محفظة جلد">
+                <h3>محفظة جلد طبيعي كلاسيكية</h3>
+                <p>تصميم رفيع يتسع للبطاقات البنكية والنقود بأناقة</p>
+                <div class="price">490 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 28. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="طقم إكسسوارات مطلي بالذهب">
+                <h3>طقم إكسسوارات مطلي بالذهب</h3>
+                <p>تصميم ناعم وراقي مقاوم لتغير اللون</p>
+                <div class="price">600 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+            <!-- 29. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&q=80" alt="كيبورد ميكانيكي">
+                <h3>كيبورد ميكانيكي مضيء RGB للألعاب</h3>
+                <p>استجابة فائقة السرعة وإضاءة قابلة للتخصيص</p>
+                <div class="price">1050 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 30. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80" alt="ماوس لاسلكي">
+                <h3>ماوس لاسلكي احترافي مريح لليد</h3>
+                <p>دقة عالية وبطارية تدوم لشهور طويلة</p>
+                <div class="price">650 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 31. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80" alt="مكبر صوت بلوتوث">
+                <h3>سماعة بلوتوث محمولة مقاومة للماء</h3>
+                <p>صوت جهوري قوي مثالية للرحلات والمنزل</p>
+                <div class="price">1000 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 32. إلكترونيات -->
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&q=80" alt="باور بانك">
+                <h3>باور بانك شحن سريع 20,000 مللي أمبير</h3>
+                <p>يشحن هاتفك 4 مرات بالكامل مع شاشة رقمية</p>
+                <div class="price">1,100 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 33. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://cdn.supercommerce.io/zahran/uploads/Pic7--1793709399.jpg" alt="غلاية مياه كهربائية ستانلس 1.7 لتر">
+                <h3>غلاية مياه كهربائية ستانلس 1.7 لتر</h3>
+                <p>غليان سريع مع خاصية الفصل التلقائي للأمان</p>
+                <div class="price">890 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 34. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+               <img src="https://m.media-amazon.com/images/I/71VaIygfDBL._AC_UF350,350_QL80_.jpg" alt="محمصة خبز">
+                <h3>محمصة خبز ديجيتال 4 شرائح</h3>
+                <p>6 درجات تحميص مختلفة وتصميم عصري أنيق</p>
+                <div class="price">1,250 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 35. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+               <img src="https://www.eastasiaeg.com/media/catalog/product/cache/1c09896551cf9c58fa590209fc797ac7/a/f/aff-1800-b.jpg-2.jpg" alt="قلاية هوائية">
+                <h3>قلاية هوائية صحية ديجيتال 5.5 لتر</h3>
+                <p>طهي مقرمش بدون زيت مع 8 برامج جاهزة</p>
+                <div class="price">5,300 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 36. أجهزة منزلية -->
+            <div class="card" data-category="appliances">
+                <img src="https://eg.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/41/1630531/1.jpg?7015" alt="مكواة بخار عمودية للملابس">
+                <h3>مكواة بخار عمودية للملابس</h3>
+                <p>فرد سريع ومثالي لجميع أنواع الأقمشة الرقيقة</p>
+                <div class="price">2,450 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 37. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80" alt="بنطلون جينز كاجوال قصة مستقيمة">
+                <h3>بنطلون جينز كاجوال قصة مستقيمة</h3>
+                <p>خامة دنيم مرنة ومريحة للاستخدام اليومي</p>
+                <div class="price">850 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 38. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/aeb6df7b7b258da01767e9a54ed8660e.webp" alt="قميص قطن كلاسيك بأكمام طويلة">
+                <h3>قميص قطن كلاسيك بأكمام طويلة</h3>
+                <p>تفصيل راقي يناسب العمل والخروجات الرسمية</p>
+                <div class="price">720 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 39. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/339f8e8656e9ef8ca4be98029397e5c3.webp" alt="بلوفر تريكو شتوي ناعم ودافئ">
+                <h3>بلوفر تريكو شتوي ناعم ودافئ</h3>
+                <p>ألوان عصرية ثابتة وخامة مريحة لا تسبب الحساسية</p>
+                <div class="price">1700ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 40. ملابس -->
+            <div class="card" data-category="clothes">
+                <img src="https://i.ebayimg.com/images/g/3xEAAOSwZOJmRQEw/s-l1600.webp" alt="حذاء كلاسيك جلد أنيق للمناسبات">
+                <h3>حذاء كلاسيك جلد أنيق للمناسبات</h3>
+                <p>تصميم مريح للقدم مع تشطيب يدوي فاخر</p>
+                <div class="price">1,550 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 41. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="إسورة أنيقة">
+                <h3>إسورة يد كلاسيكية مطلية بالذهب</h3>
+                <p>تصميم عصري رقيق يناسب الإطلالات اليومية</p>
+                <div class="price">190 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 42. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <span class="badge">الأكثر مبيعاً</span>
+                <img src="https://i.ebayimg.com/images/g/muIAAeSwrbhpHAHk/s-l1600.webp" alt="سلسلة رقبة ناعمة بدلاية أنيقة">
+                <h3>سلسلة رقبة ناعمة بدلاية أنيقة</h3>
+                <p>تأتي في علبة هدايا فاخرة ومقاومة للصدأ</p>
+                <div class="price">150 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 43. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://fourteenscarves.com/cdn/shop/files/IMG_1010.jpg?v=1793710467&width=1946" alt="شال كشمير شتوي ناعم وأنيق">
+                <h3>شال كشمير شتوي ناعم وأنيق</h3>
+                <p>خامة دافئة وخفيفة الوزن بألوان كلاسيكية</p>
+                <div class="price">420 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+
+            <!-- 44. إكسسوارات -->
+            <div class="card" data-category="accessories">
+                <img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=500&q=80" alt="حزام جلد طبيعي بإبزيم معدني فاخر">
+                <h3>حزام جلد طبيعي بإبزيم معدني فاخر</h3>
+                <p>متين وأنيق يناسب الملابس الكاجوال والرسمية</p>
+                <div class="price">540 ج.م</div>
+                <button class="btn">أضف إلى السلة</button>
+            </div>
+    <!-- ملابس .45 -->
+        <div class="card" data-category="baby">
+            <img src="https://assets.kenzz.com/processed/1ef6d0a8582a84e3662ce47499fd5b63b15867d7b2bf45c513af7b06e98a7c73_1200.webp" alt="طقم سالوبيت بيبي قطن ناعم">
+            <h3>طقم سالوبيت بيبي قطن ناعم</h3>
+            <p>خامة قطنية 100% ناعمة ومريحة لبشرة الأطفال الحساسة</p>
+            <div class="price">350 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- ملابس .46 -->
+        <div class="card" data-category="baby">
+            <img src="images/baby_shoes.jpeg" alt="حذاء بيبي قماش مريح للخطوات الأولى">
+            <h3>حذاء بيبي قماش مريح للخطوات الأولى</h3>
+            <p>نعل مرن وخفيف الوزن بتصميم عصري وآمن للمشي</p>
+            <div class="price">390 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- ملابس .47 -->
+        <div class="card" data-category="baby">
+            <span class="badge">الأكثر مبيعاً</span>
+            <img src="https://m.media-amazon.com/images/I/61zx9lQfEPL._AC_UF894,1000_QL80_.jpg" alt="طقم هدايا مولود جديد متكامل">
+            <h3>طقم هدايا مولود جديد متكامل</h3>
+            <p>مجموعة ملابس قطنية لطيفة بألوان هادئة مناسبة للهدايا</p>
+            <div class="price">890 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+        <!-- تنظيف .48 -->
+        <div class="card" data-category="cleaning">
+            <img src="images/mop.webp" alt="طقم ممسحة أرضيات دوارة مع دلو">
+            <h3>طقم ممسحة أرضيات دوارة مع دلو</h3>
+            <p>رأس مايكروفايبر فائق الامتصاص مع نظام عصر سريع بدون مجهود</p>
+            <div class="price">450 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- تنظيف .49 -->
+        <div class="card" data-category="cleaning">
+            <img src="images/vacuum.avif" alt="فرشاة تنظيف كهربائية متعددة الرؤوس">
+            <h3>فرشاة تنظيف كهربائية متعددة الرؤوس</h3>
+            <p>لاسلكية ومقاومة للماء لتنظيف السيراميك والمطابخ بسهولة</p>
+            <div class="price">620 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- تنظيف .50 -->
+        <div class="card" data-category="cleaning">
+            <img src="images/detergent.png" alt="مجموعة منظفات منزلية متكاملة">
+            <h3>مجموعة منظفات منزلية متكاملة</h3>
+            <p>تركيبة فعالة لإزالة الدهون وتعقيم الأسطح برائحة منعشة</p>
+            <div class="price">280 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+        <!-- رجالي .51 -->
+        <div class="card" data-category="men">
+            <img src="images/shaver.webp" alt="ماكينة حلاقة كهربائية احترافية">
+            <h3>ماكينة حلاقة كهربائية احترافية</h3>
+            <p>شفرات حادة مقاومة للصدأ مع بطارية تدوم طويلاً وشحن سريع</p>
+            <div class="price">590ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- رجالي .52 -->
+        <div class="card" data-category="men">
+            <img src="images/wallet.webp" alt="محفظة جلد طبيعي رجالي">
+            <h3>محفظة جلد طبيعي رجالي</h3>
+            <p>تصميم أنيق وعملي بجيوب متعددة للبطاقات والنقود</p>
+            <div class="price">240 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- رجالي .53 -->
+        <div class="card" data-category="men">
+            <img src="images/grooming.webp" alt="طقم عناية متكامل للرجال">
+            <h3>طقم عناية متكامل للرجال</h3>
+            <p>يضم عطر رجالي فاخر وغسول منعش للاستخدام اليومي</p>
+            <div class="price">800 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+        <!-- نسائي .54 -->
+        <div class="card" data-category="women">
+            <img src="images/handbag.webp" alt="حقيبة يد نسائية أنيقة">
+            <h3>حقيبة يد نسائية أنيقة</h3>
+            <p>تصميم عصري فاخر من الجلد الناعم يناسب الإطلالات اليومية والمناسبات</p>
+            <div class="price">1050 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- نسائي .55 -->
+        <div class="card" data-category="women">
+            <img src="images/makeup.webp" alt="طقم مكياج متكامل">
+            <h3>طقم مكياج متكامل</h3>
+            <p>مجموعة شاملة بألوان ثابتة وعالية الجودة لإطلالة متألقة</p>
+            <div class="price">1500ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- نسائي .56 -->
+        <div class="card" data-category="women">
+            <img src="images/perfume.webp" alt="عطر نسائي فاخر">
+            <h3>عطر نسائي فاخر</h3>
+            <p>تركيبة زهرية جذابة تدوم طويلاً بلمسة أنثوية راقية</p>
+            <div class="price">900 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- نسائي .57 -->
+        <div class="card" data-category="women">
+            <img src="images/straightener.jpg" alt="مكواة شعر سيراميك احترافية">
+            <h3>مكواة شعر سيراميك احترافية</h3>
+            <p>تسخين سريع وتحكم في درجات الحرارة لحماية الشعر ومنحه لمعاناً طبيعياً</p>
+            <div class="price">1500 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- نسائي .58 -->
+        <div class="card" data-category="women">
+            <img src="images/sunglasses.webp" alt="نظارة شمس نسائية أنيقة">
+            <h3>نظارة شمس نسائية أنيقة</h3>
+            <p>حماية كاملة من الأشعة فوق البنفسجية بإطار عصري خفيف الوزن</p>
+            <div class="price">340 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+        <!-- ارتداد .59 -->
+        <div class="card" data-category="trend">
+            <span class="badge">الأكثر مبيعاً</span>
+            <img src="images/coat.webp" alt="كوت شتوي ترند أنيق">
+            <h3>كوت شتوي ترند أنيق</h3>
+            <p>خامة شتوية دافئة بقصة عصرية واسعة تناسب الإطلالات اليومية</p>
+            <div class="price">2000 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!--60. ترندات-->
+        <div class="card" data-category="trend">
+            <span class="badge">الأكثر مبيعاً</span>
+            <img src="images/nails.jpeg" alt="طقم أظافر تركيب ترند">
+            <h3>طقم أظافر تركيب ترند</h3>
+            <p>تصميم فرينش لامع سهل التركيب مع لاصق قوي يدوم طويلاً</p>
+            <div class="price">180 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- ترندات .61-->
+        <div class="card" data-category="trend">
+            <img src="images/scarf.avif" alt="سكارف شتوي ناعم ترند">
+            <h3>سكارف شتوي ناعم ترند</h3>
+            <p>ملمس ناعم ودافئ بألوان عصرية أنيقة لفصل الشتاء</p>
+            <div class="price">260 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+
+        <!-- ترندات .62 -->
+        <div class="card" data-category="trend">
+            <span class="badge">الأكثر مبيعاً</span>
+            <img src="images/tumbler.webp" alt="مج حراري ستانلس ترند">
+            <h3>مج حراري ستانلس ترند</h3>
+            <p>يحافظ على حرارة أو برودة المشروبات لساعات طويلة مع شفاطة ومقبض مريح</p>
+            <div class="price">480 ج.م</div>
+            <button class="btn">أضف إلى السلة</button>
+        </div>
+    </div>
+</div>
+    <!-- قسم مميزات المتجر -->
+    <section style="background-color: #0a192f; color: #fff; padding: 50px 20px; margin-top: 50px; border-top: 3px solid #d4af37;">
+        <div style="max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; text-align: center;">
+            <div style="padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 10px;">
+                <div style="font-size: 32px; margin-bottom: 10px;">🚚</div>
+                <h3 style="color: #d4af37; margin-bottom: 8px;">شحن سريع وآمن</h3>
+                <p style="font-size: 14px; color: #cbd5e1;">توصيل لجميع المحافظات خلال 48 ساعة فقط</p>
+            </div>
+            <div style="padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 10px;">
+                <div style="font-size: 32px; margin-bottom: 10px;">🛡️</div>
+                <h3 style="color: #d4af37; margin-bottom: 8px;">ضمان حقيقي</h3>
+                <p style="font-size: 14px; color: #cbd5e1;">ضمان الوكيل المعتمد على جميع الأجهزة</p>
+            </div>
+            <div style="padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 10px;">
+                <div style="font-size: 32px; margin-bottom: 10px;">💳</div>
+                <h3 style="color: #d4af37; margin-bottom: 8px;">دفع مرن وآمن</h3>
+                <p style="font-size: 14px; color: #cbd5e1;">الدفع عند الاستلام أو بالبطاقة البنكية</p>
+            </div>
+            <div style="padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 10px;">
+                <div style="font-size: 32px; margin-bottom: 10px;">🎧</div>
+                <h3 style="color: #d4af37; margin-bottom: 8px;">دعم فني 24/7</h3>
+                <p style="font-size: 14px; color: #cbd5e1;">فريق خدمة عملاء جاهز للرد في أي وقت</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        جميع الحقوق محفوظة © 2027 متجر TEVORA - مشروع تخرج نظم معلومات الأعمال (BIS)
+    </footer>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

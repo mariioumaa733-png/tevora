@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سلة المشتريات - TEVORA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TEVORA</h1>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="cart.html">سلة المشتريات</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>سلة المشتريات وإتمام الطلب</h2>
+
+        <div class="card" style="text-align: right; margin-bottom: 30px;">
+            <h3>ملخص الطلب</h3>
+            <div id="cart-items" style="margin: 15px 0; line-height: 2;">
+                <p>السلة فارغة حالياً.. ارجعي للصفحة الرئيسية واختاري منتجاتك!</p>
+            </div>
+            <hr style="margin: 15px 0; border: 0.5px solid #ddd;">
+            <div class="price" id="total-price">الإجمالي: 0 ج.م</div>
+        </div>
+
+        <div class="card" style="text-align: right;">
+            <h3>بيانات التوصيل والدفع</h3>
+            <form id="checkout-form" style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" placeholder="الاسم بالكامل" required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                <input type="tel" placeholder="رقم الموبايل" required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                <input type="text" placeholder="عنوان التوصيل بالتفصيل" required style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+                <button type="submit" class="btn">تأكيد الطلب (الدفع عند الاستلام)</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 متجر TEVORA</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
