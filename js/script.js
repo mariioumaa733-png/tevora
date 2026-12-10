@@ -8,6 +8,9 @@ let shareCount = parseInt(localStorage.getItem('tevoraShares')) || 0;
 let giftClaimed = localStorage.getItem('tevoraGiftClaimed') === 'true';
 let appliedPromo = JSON.parse(localStorage.getItem('tevoraPromo')) || null;
 
+// رقم واتساب استقبال الطلبات (بالصيغة الدولية)
+const STORE_WHATSAPP_NUMBER = '201024563133';
+
 // =========================================================
 // 2. شريط عروض رأس السنة 2027 والشحن المجاني في أعلى الموقع
 // =========================================================
@@ -93,7 +96,6 @@ allCards.forEach((card, idx) => {
     const productName = titleEl ? titleEl.textContent : `منتج ${idx + 1}`;
     const productImg = imgEl ? imgEl.src : '';
 
-    // 1) الخصومات
     let finalPrice = 0;
     if (priceEl && discountMap[idx]) {
         const discountPercent = discountMap[idx];
@@ -123,7 +125,6 @@ allCards.forEach((card, idx) => {
     }
     card.setAttribute('data-final-price', finalPrice);
 
-    // 2) زرار المفضلة (القلب) على كل منتج
     const isFav = wishlist.some(item => item.name === productName);
     const favBtn = document.createElement('button');
     favBtn.type = 'button';
@@ -146,7 +147,6 @@ allCards.forEach((card, idx) => {
     });
     card.appendChild(favBtn);
 
-    // 3) عرض النجوم على الكارت
     renderCardStars(card, productName);
 });
 
@@ -178,6 +178,33 @@ const validPromos = {
     'FREESHIP':    { type: 'ship',    value: 0,  label: 'شحن مجاني بالكامل', freeShip: true }
 };
 
+function calculateCartTotals() {
+    let subtotal = 0;
+    cart.forEach(item => { subtotal += item.price; });
+
+    const selectedRegion = localStorage.getItem('tevoraShipRegion') || 'cairo';
+    let baseShipping = selectedRegion === 'cairo' ? 50 : 75;
+    if (subtotal >= 1500) baseShipping = 0;
+
+    let discountAmount = 0;
+    let promoCodeUsed = '';
+    if (appliedPromo && validPromos[appliedPromo.code]) {
+        const p = validPromos[appliedPromo.code];
+        promoCodeUsed = appliedPromo.code;
+        if (p.type === 'percent') {
+            discountAmount = Math.round(subtotal * (p.value / 100));
+        } else if (p.type === 'fixed') {
+            discountAmount = Math.min(subtotal, p.value);
+        }
+        if (p.freeShip || p.type === 'ship') {
+            baseShipping = 0;
+        }
+    }
+
+    const finalTotal = Math.max(0, subtotal - discountAmount + baseShipping);
+    return { subtotal, baseShipping, discountAmount, finalTotal, selectedRegion, promoCodeUsed };
+}
+
 function renderCart() {
     const cartItemsContainer = document.getElementById('cart-items');
     const totalPriceElement = document.getElementById('total-price');
@@ -190,10 +217,7 @@ function renderCart() {
         }
 
         cartItemsContainer.innerHTML = '';
-        let subtotal = 0;
-
         cart.forEach((item, index) => {
-            subtotal += item.price;
             const isGift = item.price === 0;
             cartItemsContainer.innerHTML += `
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0;">
@@ -206,27 +230,11 @@ function renderCart() {
             `;
         });
 
-        const selectedRegion = localStorage.getItem('tevoraShipRegion') || 'cairo';
-        let baseShipping = selectedRegion === 'cairo' ? 50 : 75;
-        // عرض الشحن المجاني للطلبات فوق 1500 ج.م
-        if (subtotal >= 1500) baseShipping = 0;
-
-        let discountAmount = 0;
+        const { subtotal, baseShipping, discountAmount, finalTotal, selectedRegion } = calculateCartTotals();
         let promoNote = '';
         if (appliedPromo && validPromos[appliedPromo.code]) {
-            const p = validPromos[appliedPromo.code];
-            if (p.type === 'percent') {
-                discountAmount = Math.round(subtotal * (p.value / 100));
-            } else if (p.type === 'fixed') {
-                discountAmount = Math.min(subtotal, p.value);
-            }
-            if (p.freeShip || p.type === 'ship') {
-                baseShipping = 0;
-            }
-            promoNote = `<div style="color:#16a34a; font-size:14px; margin-top:6px;">✅ الكود المُفعّل: <strong>${appliedPromo.code}</strong> (${p.label})</div>`;
+            promoNote = `<div style="color:#16a34a; font-size:14px; margin-top:6px;">✅ الكود المُفعّل: <strong>${appliedPromo.code}</strong> (${validPromos[appliedPromo.code].label})</div>`;
         }
-
-        const finalTotal = Math.max(0, subtotal - discountAmount + baseShipping);
 
         cartItemsContainer.innerHTML += `
             <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:15px; margin-top:15px;">
@@ -291,7 +299,7 @@ function removeItem(index) {
 renderCart();
 
 // =========================================================
-// 7. تأكيد الطلب وتسجيل الدخول والفلترة والبحث
+// 7. تأكيد الطلب وإرساله مباشرة إلى واتساب المتجر + تسجيل الدخول والفلترة
 // =========================================================
 const checkoutForm = document.getElementById('checkout-form');
 if (checkoutForm) {
@@ -301,9 +309,42 @@ if (checkoutForm) {
             alert('السلة فارغة! أضيفي منتجات أولاً من الصفحة الرئيسية.');
             return;
         }
-        alert('تم استلام طلبك بنجاح من متجر TEVORA! سيتم التواصل معك قريباً لتأكيد التوصيل.');
+
+        // جمع بيانات العميل من حقول الفورم في صفحة السلة
+        const inputs = checkoutForm.querySelectorAll('input, textarea, select');
+        let customerDetails = [];
+        inputs.forEach(inp => {
+            if (inp.type !== 'submit' && inp.value.trim()) {
+                const label = inp.placeholder || inp.name || 'بيانات العميل';
+                customerDetails.push(`- ${label}: ${inp.value.trim()}`);
+            }
+        });
+
+        const { subtotal, baseShipping, discountAmount, finalTotal, selectedRegion, promoCodeUsed } = calculateCartTotals();
+        const regionText = selectedRegion === 'cairo' ? 'القاهرة والجيزة' : 'باقي المحافظات';
+        const itemsText = cart.map((item, idx) => `${idx + 1}. ${item.name} (${item.price === 0 ? 'هدية مجانية 0 ج.م' : item.price + ' ج.م'})`).join('\n');
+
+        let whatsappMsg = `🛍️ *طلب جديد من متجر TEVORA*\n`;
+        whatsappMsg += `────────────────────\n`;
+        if (customerDetails.length > 0) {
+            whatsappMsg += `👤 *بيانات العميل:*\n${customerDetails.join('\n')}\n`;
+            whatsappMsg += `────────────────────\n`;
+        }
+        whatsappMsg += `📦 *المنتجات المطلوبة (${cart.length}):*\n${itemsText}\n`;
+        whatsappMsg += `────────────────────\n`;
+        whatsappMsg += `💰 مجموع المنتجات: ${subtotal.toLocaleString()} ج.م\n`;
+        whatsappMsg += `🚚 الشحن (${regionText}): ${baseShipping === 0 ? 'مجاناً (0 ج.م)' : baseShipping + ' ج.م'}\n`;
+        if (discountAmount > 0) {
+            whatsappMsg += `🎟️ الخصم (${promoCodeUsed}): -${discountAmount.toLocaleString()} ج.م\n`;
+        }
+        whatsappMsg += `✅ *الإجمالي النهائي المطلوب: ${finalTotal.toLocaleString()} ج.م*`;
+
+        const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMsg)}`;
+
+        alert('جاري تحويلك إلى واتساب لإرسال تفاصيل طلبك مباشرة إلى إدارة متجر TEVORA!');
         localStorage.removeItem('tevoraCart');
         localStorage.removeItem('tevoraPromo');
+        window.open(waUrl, '_blank');
         window.location.href = 'index.html';
     });
 }
@@ -364,7 +405,6 @@ const modalHTML = `
         <div id="modalPrice" style="color:#d4af37; font-size:20px; font-weight:bold; margin-bottom:14px;"></div>
         <button id="modalAddBtn" class="btn" style="width:100%; padding:11px; font-size:15px; margin-bottom:18px;">أضف إلى السلة</button>
 
-        <!-- قسم التقييم بالنجوم والتعليقات -->
         <div style="border-top:1px solid #e2e8f0; padding-top:14px; text-align:right;">
             <h4 style="color:#0a192f; margin-bottom:8px; font-size:15px;">⭐ قيّم هذا المنتج واكتب رأيك:</h4>
             <div id="starSelector" style="font-size:26px; color:#f59e0b; cursor:pointer; margin-bottom:8px; user-select:none;">
@@ -498,7 +538,6 @@ const gamificationHTML = `
     </button>
 </div>
 
-<!-- نافذة المفضلة -->
 <div id="wishlistModal" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.88); z-index:10000; justify-content:center; align-items:center; padding:20px;">
     <div style="background:#fff; border:3px solid #d4af37; border-radius:18px; max-width:440px; width:100%; padding:22px; text-align:right; position:relative; max-height:85vh; overflow-y:auto;">
         <span id="closeWishlistModal" style="position:absolute; top:10px; left:16px; font-size:28px; cursor:pointer; color:#0a192f;">&times;</span>
@@ -507,7 +546,6 @@ const gamificationHTML = `
     </div>
 </div>
 
-<!-- نافذة عجلة الحظ -->
 <div id="wheelModal" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.88); z-index:10000; justify-content:center; align-items:center; padding:20px;">
     <div style="background:#fff; border:3px solid #d4af37; border-radius:18px; max-width:400px; width:100%; padding:25px; text-align:center; position:relative;">
         <span id="closeWheelModal" style="position:absolute; top:10px; left:16px; font-size:28px; cursor:pointer; color:#0a192f;">&times;</span>
@@ -529,7 +567,6 @@ const gamificationHTML = `
     </div>
 </div>
 
-<!-- نافذة الشير لـ 10 أصدقاء -->
 <div id="shareModal" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.88); z-index:10000; justify-content:center; align-items:center; padding:20px;">
     <div style="background:#fff; border:3px solid #d4af37; border-radius:18px; max-width:420px; width:100%; padding:25px; text-align:center; position:relative;">
         <span id="closeShareModal" style="position:absolute; top:10px; left:16px; font-size:28px; cursor:pointer; color:#0a192f;">&times;</span>
@@ -556,7 +593,6 @@ const gamificationHTML = `
 `;
 document.body.insertAdjacentHTML('beforeend', gamificationHTML);
 
-// تشغيل نافذة المفضلة
 const wishlistModal = document.getElementById('wishlistModal');
 function renderWishlistModal() {
     const container = document.getElementById('wishlistItemsContainer');
@@ -601,7 +637,6 @@ document.getElementById('openWishlistBtn').onclick = () => {
 };
 document.getElementById('closeWishlistModal').onclick = () => wishlistModal.style.display = 'none';
 
-// تشغيل عجلة الحظ + تايمر 24 ساعة
 const wheelModal = document.getElementById('wheelModal');
 const wheelCircle = document.getElementById('wheelCircle');
 const wheelResult = document.getElementById('wheelResult');
@@ -685,43 +720,6 @@ spinBtn.onclick = () => {
     }, 3600);
 };
 
-// تشغيل منطق الشير لـ 10 أصدقاء والهدية
 const shareModal = document.getElementById('shareModal');
 document.getElementById('openShareBtn').onclick = () => shareModal.style.display = 'flex';
-document.getElementById('closeShareModal').onclick = () => shareModal.style.display = 'none';
-
-document.getElementById('doShareBtn').onclick = () => {
-    const user = localStorage.getItem('tevoraUser');
-    if (!user) {
-        alert('من فضلك سجّل دخولك أولاً حتى يتم احتساب نقاط المشاركة لحسابك!');
-        window.location.href = 'login.html';
-        return;
-    }
-
-    const siteUrl = window.location.origin + window.location.pathname.replace('cart.html', 'index.html').replace('login.html', 'index.html');
-    if (navigator.clipboard) {
-        navigator.clipboard.writeText(siteUrl).catch(() => {});
-    }
-
-    if (shareCount < 10) {
-        shareCount++;
-        localStorage.setItem('tevoraShares', shareCount);
-        document.getElementById('floatingShareCount').textContent = shareCount;
-        document.getElementById('modalShareCount').textContent = shareCount;
-        document.getElementById('shareProgressBar').style.width = `${shareCount * 10}%`;
-        document.getElementById('shareStatusMsg').textContent = `✅ تم نسخ رابط المتجر! شاركه مع صديقك (${shareCount} من 10)`;
-    }
-
-    if (shareCount >= 10 && !giftClaimed) {
-        giftClaimed = true;
-        localStorage.setItem('tevoraGiftClaimed', 'true');
-        cart.push({ name: 'ساعة ذكية رياضية ضد الماء (هدية الشير)', price: 0 });
-        localStorage.setItem('tevoraCart', JSON.stringify(cart));
-        updateCartCount();
-        renderCart();
-        document.getElementById('shareStatusMsg').innerHTML = '🎉 مبروك! أكملت 10 مشاركات وتمت إضافة <strong>ساعة ذكية مجانية (0 ج.م)</strong> إلى سلتك!';
-        alert('🎉 مبروك يا ' + user + '! أكملت 10 مشاركات وتمت إضافة هديتك المجانية إلى سلة المشتريات!');
-    } else if (giftClaimed) {
-        document.getElementById('shareStatusMsg').textContent = '🎁 لقد حصلت بالفعل على هديتك المجانية في السلة!';
-    }
-};
+document.getElementById('close
