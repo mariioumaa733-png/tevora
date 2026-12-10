@@ -494,4 +494,11 @@ document.querySelectorAll('.products .card').forEach(card => {
             el.addEventListener('click', () => {
                 const name = title.textContent;
                 const desc = card.querySelector('p').textContent;
-                const finalPrice = parseInt(card.getAttribute('data-final-price
+                const finalPrice = parseInt(card.getAttribute('data-final-price'));
+                const oldPrice = parseInt(card.getAttribute('data-old-price'));
+                const discount = parseInt(card.getAttribute('data-discount'));
+                openProductModal(name, img.src, desc, finalPrice, oldPrice, discount, card);
+            });
+        }
+    });
+});
