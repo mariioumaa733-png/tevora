@@ -502,3 +502,55 @@ document.querySelectorAll('.products .card').forEach(card => {
         }
     });
 });
+
+// --- زرار عجلة الحظ العائم وزرار الشير لهدية ---
+(function() {
+    // 1. زرار عجلة الحظ
+    const wheelBtn = document.createElement('button');
+    wheelBtn.innerHTML = '🎡 عجلة الحظ';
+    wheelBtn.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:9999; background:linear-gradient(135deg,#d4af37,#b8860b); color:#0f172a; border:none; padding:12px 18px; border-radius:50px; font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
+    
+    // 2. زرار الشير لهدية
+    const shareBtn = document.createElement('button');
+    shareBtn.innerHTML = '🎁 شير واكسب هدية';
+    shareBtn.style.cssText = 'position:fixed; bottom:75px; right:20px; z-index:9999; background:#1e293b; color:#d4af37; border:1px solid #d4af37; padding:10px 16px; border-radius:50px; font-weight:bold; font-size:14px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
+
+    // نافذة عجلة الحظ
+    const modal = document.createElement('div');
+    modal.style.cssText = 'display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:10000; align-items:center; justify-content:center;';
+    modal.innerHTML = `
+        <div style="background:#0f172a; color:#fff; padding:28px; border-radius:20px; border:2px solid #d4af37; text-align:center; max-width:340px; width:90%; position:relative;">
+            <span id="closeWheelModal" style="position:absolute; top:12px; left:16px; font-size:22px; cursor:pointer; color:#94a3b8;">&times;</span>
+            <h3 style="color:#d4af37; margin-bottom:10px;">🎡 عجلة حظ TEVORA</h3>
+            <p style="font-size:14px; color:#cbd5e1; margin-bottom:18px;">لف العجلة واكسب كود خصم فوري على طلبك!</p>
+            <div id="wheelCircle" style="width:140px; height:140px; margin:0 auto 18px; border-radius:50%; border:6px solid #d4af37; background:conic-gradient(#1e293b 0deg 90deg, #d4af37 90deg 180deg, #1e293b 180deg 270deg, #b8860b 270deg 360deg); display:flex; align-items:center; justify-content:center; font-size:32px; transition:transform 2s cubic-bezier(0.2,0.8,0.2,1);">🎁</div>
+            <p id="wheelResult" style="font-weight:bold; color:#fbbf24; min-height:24px; margin-bottom:14px;"></p>
+            <button id="spinNowBtn" style="background:#d4af37; color:#0f172a; border:none; padding:10px 24px; border-radius:25px; font-weight:bold; cursor:pointer; font-size:15px;">لف العجلة الآن!</button>
+        </div>
+    `;
+
+    document.body.appendChild(wheelBtn);
+    document.body.appendChild(shareBtn);
+    document.body.appendChild(modal);
+
+    wheelBtn.onclick = () => { modal.style.display = 'flex'; };
+    document.getElementById('closeWheelModal').onclick = () => { modal.style.display = 'none'; };
+
+    const prizes = ['مبروك! كود خصم 15%: TEV15', 'مبروك! كود خصم 20%: TEV20', 'مبروك! شحن مجاني بكود: FREESHIP', 'مبروك! كود خصم 25%: NEWYEAR2027'];
+    let deg = 0;
+    document.getElementById('spinNowBtn').onclick = function() {
+        this.disabled = true;
+        deg += 1440 + Math.floor(Math.random() * 360);
+        document.getElementById('wheelCircle').style.transform = `rotate(${deg}deg)`;
+        setTimeout(() => {
+            const win = prizes[Math.floor(Math.random() * prizes.length)];
+            document.getElementById('wheelResult').textContent = win;
+            this.disabled = false;
+        }, 2000);
+    };
+
+    shareBtn.onclick = () => {
+        const text = encodeURIComponent('اكتشف أحدث العروض والمنتجات في متجر TEVORA واستخدم كود NEWYEAR2027 لخصم 25%: ' + window.location.href);
+        window.open('https://wa.me/?text=' + text, '_blank');
+    };
+})();
