@@ -508,12 +508,12 @@ document.querySelectorAll('.products .card').forEach(card => {
     // 1. زرار عجلة الحظ
     const wheelBtn = document.createElement('button');
     wheelBtn.innerHTML = '🎡 عجلة الحظ';
-    wheelBtn.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:9999; background:linear-gradient(135deg,#d4af37,#b8860b); color:#0f172a; border:none; padding:12px 18px; border-radius:50px; font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
+    wheelBtn.style.cssText = 'position:fixed; bottom:95px; right:20px; z-index:9999; background:linear-gradient(135deg,#d4af37,#b8860b); color:#0f172a; border:none; padding:12px 18px; border-radius:50px; font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
     
     // 2. زرار الشير لهدية
     const shareBtn = document.createElement('button');
     shareBtn.innerHTML = '🎁 شير واكسب هدية';
-    shareBtn.style.cssText = 'position:fixed; bottom:75px; right:20px; z-index:9999; background:#1e293b; color:#d4af37; border:1px solid #d4af37; padding:10px 16px; border-radius:50px; font-weight:bold; font-size:14px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
+    shareBtn.style.cssText = 'position:fixed; bottom:150px; right:20px; z-index:9999; background:#1e293b; color:#d4af37; border:1px solid #d4af37; padding:10px 16px; border-radius:50px; font-weight:bold; font-size:14px; cursor:pointer; box-shadow:0 4px 15px rgba(0,0,0,0.3); font-family:inherit;';
 
     // نافذة عجلة الحظ
     const modal = document.createElement('div');
